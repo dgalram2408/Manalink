@@ -1,9 +1,12 @@
-package com.example.proyecto.navegacion
-
+package com.manalink.app.navegacion
 
 import android.net.Uri
 
 object Rutas {
+
+    const val LOGIN = "login"
+    const val REGISTRO = "registro"
+    const val RECUPERAR_PASSWORD = "recuperarPassword"
 
     const val LISTA = "lista"
     const val COLECCION = "coleccion"
@@ -14,6 +17,7 @@ object Rutas {
     fun detalle(nombre: String): String {
         return "detalle/${Uri.encode(nombre)}"
     }
+
     fun detalleColeccion(id: Int): String {
         return "detalleColeccion/$id"
     }

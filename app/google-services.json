@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "710117781421",
+    "project_id": "manalink-80015",
+    "storage_bucket": "manalink-80015.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:710117781421:android:cf24d976a9e3b8293ffb24",
+        "android_client_info": {
+          "package_name": "com.manalink.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCFRH3T7dEGJDc1RtC7p9qI6JoyDCwsq08"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

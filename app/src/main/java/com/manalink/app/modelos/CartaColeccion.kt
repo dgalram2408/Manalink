@@ -1,4 +1,4 @@
-package com.example.proyecto.modelos
+package com.manalink.app.modelos
 
 data class CartaColeccion (
     //Identificador en la coleccion

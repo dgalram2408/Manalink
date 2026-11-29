@@ -1,8 +1,8 @@
-package com.example.proyecto.repositorios
+package com.manalink.app.repositorios
 
-import com.example.proyecto.R
-import com.example.proyecto.modelos.Carta
-import com.example.proyecto.modelos.CartaColeccion
+import com.manalink.app.modelos.Carta
+import com.manalink.app.modelos.CartaColeccion
+import com.manalink.app.R
 
 class ColeccionRepositorio {
 

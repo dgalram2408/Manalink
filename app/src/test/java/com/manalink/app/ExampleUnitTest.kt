@@ -1,4 +1,4 @@
-package com.example.proyecto
+package com.manalink.app
 
 import org.junit.Test
 

@@ -1,5 +1,5 @@
 
-package com.example.proyecto
+package com.manalink.app
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -7,10 +7,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.safeDrawingPadding
-import com.example.proyecto.modelos.Carta
-import com.example.proyecto.navegacion.AppNavegacion
-import com.example.proyecto.repositorios.ColeccionRepositorio
-import com.example.proyecto.ui.theme.ProyectoTheme
+import com.manalink.app.modelos.Carta
+import com.manalink.app.navegacion.AppNavegacion
+import com.manalink.app.repositorios.ColeccionRepositorio
+import com.manalink.app.ui.theme.ProyectoTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

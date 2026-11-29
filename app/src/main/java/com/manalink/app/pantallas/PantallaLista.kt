@@ -1,38 +1,41 @@
-package com.example.proyecto
 
+package com.manalink.app.pantallas
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.height
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.ui.res.painterResource
-import com.example.proyecto.modelos.Carta
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import com.example.proyecto.ui.theme.Background
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.manalink.app.modelos.Carta
+import com.manalink.app.ui.theme.Background
 
 fun buscarCartas(cartas: List<Carta>, texto: String): List<Carta> {
 
@@ -57,8 +60,17 @@ fun buscarCartas(cartas: List<Carta>, texto: String): List<Carta> {
 fun PantallaLista(
     cartas: List<Carta>,
     onCartaSeleccionada: (Carta) -> Unit,
-    onIrColeccion: () -> Unit
-) {Column(
+    onIrColeccion: () -> Unit,
+    onCerrarSesion: () -> Unit,
+    onIniciarSesion: () -> Unit,
+    sesionActiva: Boolean
+) {
+
+    var mostrarAvisoSesion by rememberSaveable {
+        mutableStateOf(false)
+    }
+
+    Column(
         modifier = Modifier
             .fillMaxSize()
             .background(Background)
@@ -67,26 +79,45 @@ fun PantallaLista(
     ) {
 
         var textoBusqueda by rememberSaveable {
-        mutableStateOf("")
+            mutableStateOf("")
         }
+
         val cartasFiltradas = buscarCartas(cartas, textoBusqueda)
+
         Text(
             text = "MANA LINK",
             style = MaterialTheme.typography.headlineLarge,
-            color= MaterialTheme.colorScheme.onBackground
+            color = MaterialTheme.colorScheme.onBackground
         )
 
         Text(
             text = "Catálogo de cartas",
             style = MaterialTheme.typography.titleMedium,
-            color= MaterialTheme.colorScheme.onBackground
+            color = MaterialTheme.colorScheme.onBackground
         )
+
         Button(
-            onClick = onIrColeccion,
+            onClick = {
+                if (sesionActiva) {
+                    onIrColeccion()
+                } else {
+                    mostrarAvisoSesion = true
+                }
+            },
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(text = "Mi colección")
         }
+
+        if (sesionActiva) {
+            Button(
+                onClick = onCerrarSesion,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(text = "Cerrar sesión")
+            }
+        }
+
         OutlinedTextField(
             value = textoBusqueda,
             onValueChange = {
@@ -107,6 +138,7 @@ fun PantallaLista(
                 cursorColor = MaterialTheme.colorScheme.primary
             )
         )
+
         LazyVerticalGrid(
             columns = GridCells.Adaptive(160.dp),
             contentPadding = PaddingValues(4.dp),
@@ -114,6 +146,7 @@ fun PantallaLista(
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             items(cartasFiltradas) { carta ->
+
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -157,5 +190,40 @@ fun PantallaLista(
                 }
             }
         }
+    }
+
+    if (mostrarAvisoSesion) {
+        AlertDialog(
+            onDismissRequest = {
+                mostrarAvisoSesion = false
+            },
+            title = {
+                Text(text = "Inicio de sesión necesario")
+            },
+            text = {
+                Text(
+                    text = "Necesitas iniciar sesión para acceder a tu colección."
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        mostrarAvisoSesion = false
+                        onIniciarSesion()
+                    }
+                ) {
+                    Text(text = "Iniciar sesión")
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        mostrarAvisoSesion = false
+                    }
+                ) {
+                    Text(text = "Cancelar")
+                }
+            }
+        )
     }
 }
