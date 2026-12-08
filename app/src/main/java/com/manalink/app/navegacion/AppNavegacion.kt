@@ -123,8 +123,16 @@ fun AppNavegacion(
                         esNivelSuperior = esNivelSuperior,
                         sesionActiva = sesionActiva,
                         onAbrirMenu = {
-                            scope.launch {
-                                drawerState.open()
+                            if (sesionActiva) {
+                                scope.launch {
+                                    drawerState.open()
+                                }
+                            } else {
+                                scope.launch {
+                                    snackbarHostState.showSnackbar(
+                                        "Inicia sesión para acceder al menú de navegación"
+                                    )
+                                }
                             }
                         },
                         onVolver = {
