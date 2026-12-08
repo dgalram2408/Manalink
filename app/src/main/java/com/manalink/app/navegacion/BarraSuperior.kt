@@ -4,6 +4,7 @@ package com.manalink.app.navegacion
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MoreVert
@@ -27,14 +28,19 @@ import androidx.compose.runtime.setValue
 fun BarraSuperior(
     titulo: String,
     esNivelSuperior: Boolean,
+    sesionActiva: Boolean,
     onAbrirMenu: () -> Unit,
     onVolver: () -> Unit,
     onIrInicio: () -> Unit,
+    onIniciarSesion: () -> Unit,
     onAcercaDe: () -> Unit,
     onAyuda: () -> Unit
 ) {
-
     var menuAbierto by remember {
+        mutableStateOf(false)
+    }
+
+    var menuCuentaAbierto by remember {
         mutableStateOf(false)
     }
 
@@ -43,7 +49,6 @@ fun BarraSuperior(
             Text(text = titulo)
         },
         navigationIcon = {
-
             IconButton(
                 onClick = {
                     if (esNivelSuperior) {
@@ -68,6 +73,37 @@ fun BarraSuperior(
             }
         },
         actions = {
+            if (!sesionActiva) {
+                Box {
+                    IconButton(
+                        onClick = {
+                            menuCuentaAbierto = true
+                        }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.AccountCircle,
+                            contentDescription = "Cuenta"
+                        )
+                    }
+
+                    DropdownMenu(
+                        expanded = menuCuentaAbierto,
+                        onDismissRequest = {
+                            menuCuentaAbierto = false
+                        }
+                    ) {
+                        DropdownMenuItem(
+                            text = {
+                                Text("Iniciar sesión")
+                            },
+                            onClick = {
+                                menuCuentaAbierto = false
+                                onIniciarSesion()
+                            }
+                        )
+                    }
+                }
+            }
 
             IconButton(
                 onClick = onIrInicio
@@ -96,7 +132,6 @@ fun BarraSuperior(
                         menuAbierto = false
                     }
                 ) {
-
                     DropdownMenuItem(
                         text = {
                             Text("Acerca de Mana Link")

@@ -109,10 +109,9 @@ fun AppNavegacion(
     val contenidoPrincipal: @Composable () -> Unit = {
 
         Scaffold(
+
             topBar = {
-
                 if (!esPantallaLogin) {
-
                     BarraSuperior(
                         titulo = when (rutaActual) {
                             Rutas.LISTA -> "Mana Link"
@@ -122,6 +121,7 @@ fun AppNavegacion(
                             else -> "Mana Link"
                         },
                         esNivelSuperior = esNivelSuperior,
+                        sesionActiva = sesionActiva,
                         onAbrirMenu = {
                             scope.launch {
                                 drawerState.open()
@@ -137,6 +137,10 @@ fun AppNavegacion(
                                 }
                                 launchSingleTop = true
                             }
+                        },
+                        onIniciarSesion = {
+                            irAColeccionDespuesLogin = false
+                            navController.navigate(Rutas.LOGIN)
                         },
                         onAcercaDe = {
                             scope.launch {
@@ -166,11 +170,10 @@ fun AppNavegacion(
                         seccionActual = seccionActual,
                         onIrInicio = {
                             navController.navigate(Rutas.LISTA) {
-                                popUpTo(Rutas.LISTA) {
-                                    saveState = true
+                                popUpTo(Rutas.COLECCION) {
+                                    inclusive = true
                                 }
                                 launchSingleTop = true
-                                restoreState = true
                             }
                         },
                         onIrColeccion = {
@@ -261,12 +264,7 @@ fun AppNavegacion(
                             navController.navigate(
                                 Rutas.detalle(carta.nombre)
                             )
-                        },
-                        onIniciarSesion = {
-                            irAColeccionDespuesLogin = true
-                            navController.navigate(Rutas.LOGIN)
-                        },
-                        sesionActiva = sesionActiva
+                        }
                     )
                 }
 

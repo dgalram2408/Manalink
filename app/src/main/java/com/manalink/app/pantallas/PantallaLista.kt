@@ -15,15 +15,12 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -59,15 +56,11 @@ fun buscarCartas(cartas: List<Carta>, texto: String): List<Carta> {
 @Composable
 fun PantallaLista(
     cartas: List<Carta>,
-    onCartaSeleccionada: (Carta) -> Unit,
-    onIrColeccion: () -> Unit,
-    onCerrarSesion: () -> Unit,
-    onIniciarSesion: () -> Unit,
-    sesionActiva: Boolean
+    onCartaSeleccionada: (Carta) -> Unit
 ) {
 
-    var mostrarAvisoSesion by rememberSaveable {
-        mutableStateOf(false)
+    var textoBusqueda by rememberSaveable {
+        mutableStateOf("")
     }
 
     Column(
@@ -77,10 +70,6 @@ fun PantallaLista(
             .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-
-        var textoBusqueda by rememberSaveable {
-            mutableStateOf("")
-        }
 
         val cartasFiltradas = buscarCartas(cartas, textoBusqueda)
 
@@ -95,28 +84,6 @@ fun PantallaLista(
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onBackground
         )
-
-        Button(
-            onClick = {
-                if (sesionActiva) {
-                    onIrColeccion()
-                } else {
-                    mostrarAvisoSesion = true
-                }
-            },
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(text = "Mi colección")
-        }
-
-        if (sesionActiva) {
-            Button(
-                onClick = onCerrarSesion,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(text = "Cerrar sesión")
-            }
-        }
 
         OutlinedTextField(
             value = textoBusqueda,
@@ -145,6 +112,7 @@ fun PantallaLista(
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+
             items(cartasFiltradas) { carta ->
 
                 Card(
@@ -161,11 +129,13 @@ fun PantallaLista(
                         containerColor = MaterialTheme.colorScheme.surface
                     )
                 ) {
+
                     Column(
                         modifier = Modifier.padding(12.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
+
                         Image(
                             painter = painterResource(carta.imagenUrl),
                             contentDescription = "Imagen de ${carta.nombre}",
@@ -190,40 +160,5 @@ fun PantallaLista(
                 }
             }
         }
-    }
-
-    if (mostrarAvisoSesion) {
-        AlertDialog(
-            onDismissRequest = {
-                mostrarAvisoSesion = false
-            },
-            title = {
-                Text(text = "Inicio de sesión necesario")
-            },
-            text = {
-                Text(
-                    text = "Necesitas iniciar sesión para acceder a tu colección."
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        mostrarAvisoSesion = false
-                        onIniciarSesion()
-                    }
-                ) {
-                    Text(text = "Iniciar sesión")
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = {
-                        mostrarAvisoSesion = false
-                    }
-                ) {
-                    Text(text = "Cancelar")
-                }
-            }
-        )
     }
 }
